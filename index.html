@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM Mobile - Telefonlar va Aksessuarlar</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll Up -->
+    <button class="scroll-up" id="scroll-up">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fas fa-mobile-alt"></i></span>
+                    <span class="logo-text">JM<span>Mobile</span></span>
+                </a>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+                        <li><a href="#categories" class="nav-link">Kategoriyalar</a></li>
+                        <li><a href="#products" class="nav-link">Telefonlar</a></li>
+                        <li><a href="#offers" class="nav-link">Chegirmalar</a></li>
+                        <li><a href="#contact" class="nav-link">Aloqa</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+                    <button class="likes-btn" id="likes-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="likes-count" id="likes-count">0</span>
+                    </button>
+                    <button class="cart-btn" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                    <button class="settings-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Settings Dropdown -->
+        <div class="settings-dropdown" id="settings-dropdown">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h4><i class="fas fa-cog"></i> Sozlamalar</h4>
+                    <button class="settings-close" id="settings-close"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="settings-body">
+                    <div class="setting-item" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                        <div class="toggle-switch" id="theme-switch"></div>
+                    </div>
+                    <div class="setting-item" onclick="showFeatures()">
+                        <i class="fas fa-star"></i>
+                        <span>Afzalliklar</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" onclick="showDelivery()">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Yetkazib berish</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" onclick="showPayment()">
+                        <i class="fas fa-credit-card"></i>
+                        <span>To'lov usullari</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item" onclick="showWarranty()">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Kafolat</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Modal -->
+        <div class="search-modal" id="search-modal">
+            <div class="search-container">
+                <input type="text" placeholder="Telefon qidirish..." id="search-input" autocomplete="off">
+                <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </header>
+
+    <!-- Features Modal -->
+    <div class="features-modal" id="features-modal">
+        <div class="features-content">
+            <button class="features-close" onclick="closeFeatures()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="features-image">
+                <img src="https://images.unsplash.com/photo-1600086827875-a63b01f1335c?w=600" alt="Afzalliklar">
+            </div>
+            <h3>Bizning afzalliklarimiz</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Tez yetkazib berish</h4>
+                        <p>Butun O'zbekiston bo'ylab 1-3 kun ichida</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Rasmiy kafolat</h4>
+                        <p>1 yilgacha bepul garantiya xizmati</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>14 kun ichida qaytarish</h4>
+                        <p>Nosozlik yuz berganda to'liq qaytarish</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h4>24/7 qo'llab-quvvatlash</h4>
+                        <p>Har qanday savol uchun yordam</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Likes Sidebar -->
+    <div class="likes-sidebar" id="likes-sidebar">
+        <div class="likes-header">
+            <h3><i class="fas fa-heart"></i> Sevimlilar</h3>
+            <button class="likes-close" id="likes-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="likes-items" id="likes-items">
+            <div class="empty-likes">
+                <i class="fas fa-heart"></i>
+                <p>Sevimlilar ro'yxati bo'sh</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Savat</h3>
+            <button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Savatingiz bo'sh</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Jami:</span>
+                <span class="total-price" id="total-price">0 so'm</span>
+            </div>
+            <button class="checkout-btn">Buyurtma berish</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-slider">
+            <div class="slide active">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1920');"></div>
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-subtitle">Yangi kelganlar</span>
+                        <h1 class="hero-title">iPhone 15 Pro <span class="moon-icon">🌙</span></h1>
+                        <p class="hero-desc">Titan dizayn, A17 Pro chip, 48MP kamera</p>
+                        <div class="hero-price">
+                            <span class="old-price">15.5 mln</span>
+                            <span class="new-price">14 mln</span>
+                        </div>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Xarid qilish</a>
+                            <a href="#products" class="btn btn-outline">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1610945265078-3858a0828671?w=1920');"></div>
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-subtitle">Chegirma -30%</span>
+                        <h1 class="hero-title">Galaxy S24 Ultra</h1>
+                        <p class="hero-desc">AI texnologiyalari bilan flagship</p>
+                        <div class="hero-price">
+                            <span class="old-price">16 mln</span>
+                            <span class="new-price">11.2 mln</span>
+                        </div>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Xarid qilish</a>
+                            <a href="#products" class="btn btn-outline">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1598327105666-5b89351aff23?w=1920');"></div>
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-subtitle">Yangi model</span>
+                        <h1 class="hero-title">Xiaomi 14 Ultra</h1>
+                        <p class="hero-desc">Leica kamera, 120W tez quvvatlash</p>
+                        <div class="hero-price">
+                            <span class="old-price">12 mln</span>
+                            <span class="new-price">10.5 mln</span>
+                        </div>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Xarid qilish</a>
+                            <a href="#products" class="btn btn-outline">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+
+        <div class="slider-arrows">
+            <button class="arrow prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="arrow next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Kategoriyalar</span>
+                <h2 class="section-title">Nima qidiryapsiz?</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card large active-category" onclick="filterByCategory('all')" id="cat-all">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Smartfonlar">
+                    <div class="category-overlay">
+                        <h3>Smartfonlar</h3>
+                        <p>500+ model</p>
+                        <span class="category-link">Ko'rish <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('accessories')" id="cat-accessories">
+                    <img src="https://images.unsplash.com/photo-1572569028738-411a197b83cd?w=400" alt="Aksessuarlar">
+                    <div class="category-overlay">
+                        <h3>Aksessuarlar</h3>
+                        <p>1000+ mahsulot</p>
+                        <span class="category-link">Ko'rish <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('watch')" id="cat-watch">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400" alt="Smart soatlar">
+                    <div class="category-overlay">
+                        <h3>Smart soatlar</h3>
+                        <p>200+ model</p>
+                        <span class="category-link">Ko'rish <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('audio')" id="cat-audio">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400" alt="Naushniklar">
+                    <div class="category-overlay">
+                        <h3>Naushniklar</h3>
+                        <p>300+ model</p>
+                        <span class="category-link">Ko'rish <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('charger')" id="cat-charger">
+                    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400" alt="Quvvatlagichlar">
+                    <div class="category-overlay">
+                        <h3>Quvvatlagichlar</h3>
+                        <p>150+ model</p>
+                        <span class="category-link">Ko'rish <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Mahsulotlar</span>
+                <h2 class="section-title">Eng mashhur telefonlar</h2>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="iphone">iPhone</button>
+                <button class="filter-btn" data-filter="samsung">Samsung</button>
+                <button class="filter-btn" data-filter="xiaomi">Xiaomi</button>
+                <button class="filter-btn" data-filter="oppo">OPPO</button>
+            </div>
+
+            <div class="products-grid" id="products-grid"></div>
+
+            <div class="text-center">
+                <button class="btn btn-outline load-more" id="load-more">Ko'proq ko'rish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Deal -->
+    <section class="hot-deal" id="offers">
+        <div class="container">
+            <div class="deal-wrapper">
+                <div class="deal-content">
+                    <span class="deal-label">Cheklangan taklif</span>
+                    <h2 class="deal-title">Galaxy Z Fold 5</h2>
+                    <p class="deal-desc">Kelajak sizning qo'lingizda. Katta ekran, kuchli protsessor.</p>
+                    <div class="deal-price">
+                        <span class="current-price">19 mln</span>
+                        <span class="original-price">22 mln</span>
+                    </div>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="count" id="days">00</span>
+                            <span class="label">Kun</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="hours">00</span>
+                            <span class="label">Soat</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="minutes">00</span>
+                            <span class="label">Daqiqa</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="count" id="seconds">00</span>
+                            <span class="label">Soniya</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-lg" onclick="addToCart(999)">Hozir xarid qilish</button>
+                </div>
+                <div class="deal-image">
+                    <img src="https://images.unsplash.com/photo-1696446701796-da61225697cc?w=600" alt="Samsung Galaxy Z Fold 5">
+                    <div class="deal-badge">-20%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="brands">
+        <div class="container">
+            <div class="brands-slider">
+                <div class="brand-item"><i class="fab fa-apple"></i></div>
+                <div class="brand-item"><i class="fab fa-android"></i></div>
+                <div class="brand-item"><span class="brand-text">SAMSUNG</span></div>
+                <div class="brand-item"><span class="brand-text">XIAOMI</span></div>
+                <div class="brand-item"><span class="brand-text">OPPO</span></div>
+                <div class="brand-item"><span class="brand-text">VIVO</span></div>
+                <div class="brand-item"><span class="brand-text">REALME</span></div>
+                <div class="brand-item"><span class="brand-text">HUAWEI</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Mijozlar fikri</span>
+                <h2 class="section-title">Biz haqimizda nima deyishadi</h2>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"JM Mobile'dan iPhone 15 Pro sotib oldim. Narx eng arzon edi, yetkazib berish tez bo'ldi. Telefon original!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Azizbek">
+                        <div>
+                            <h4>Azizbek Karimov</h4>
+                            <span>Toshkent</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Samsung Galaxy S24 Ultra buyurtma qildim. Menejerlar juda mehribon, barcha savollimga javob berishdi."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Malika">
+                        <div>
+                            <h4>Malika Rahimova</h4>
+                            <span>Samarqand</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Ikkinchi marta buyurtma berayapman. Ikkisi ham a'lo darajada. Kafolatli, ishonchli do'kon."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Jasur">
+                        <div>
+                            <h4>Jasur Toshmatov</h4>
+                            <span>Farg'ona</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <h2>Yangi kelganlardan xabardor bo'ling</h2>
+                    <p>Email manzilingizni qoldiring va eng so'nggi chegirmalar haqida birinchi bo'lib bilib oling</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Email manzilingiz" required>
+                    <button type="submit" class="btn btn-primary">Obuna bo'lish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Aloqa</span>
+                <h2 class="section-title">Biz bilan bog'laning</h2>
+            </div>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-card" onclick="showBranch('chilonzor')">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Chilonzor filiali</h4>
+                            <p>Toshkent sh., Chilonzor tumani,<br>Muqimiy ko'chasi 15-uy</p>
+                            <small>Ish vaqti: 9:00 - 20:00</small>
+                        </div>
+                    </div>
+                    <div class="contact-card" onclick="showBranch('yunusobod')">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Yunusobod filiali</h4>
+                            <p>Toshkent sh., Yunusobod tumani,<br>Amir Temur shoh ko'chasi 45-uy</p>
+                            <small>Ish vaqti: 10:00 - 21:00</small>
+                        </div>
+                    </div>
+                    <div class="contact-card" onclick="showBranch('samarqand')">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Samarqand filiali</h4>
+                            <p>Samarqand sh., Registon ko'chasi 8-uy</p>
+                            <small>Ish vaqti: 9:00 - 19:00</small>
+                        </div>
+                    </div>
+                    <div class="contact-card" onclick="showBranch('buxoro')">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Buxoro filiali</h4>
+                            <p>Buxoro sh., Xo'ja Nurabad ko'chasi 23-uy</p>
+                            <small>Ish vaqti: 9:00 - 19:00</small>
+                        </div>
+                    </div>
+                    <div class="contact-card" onclick="showBranch('fargona')">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Farg'ona filiali</h4>
+                            <p>Farg'ona sh., Mustaqillik ko'chasi 12-uy</p>
+                            <small>Ish vaqti: 9:00 - 19:00</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="map-container" id="map-container">
+                        <iframe 
+                            id="map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.611963538137!2d69.205992515381!3d41.282779779273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8ba285f18b61%3A0x7e4352e4b8b8f7!2sTashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    
+                    <form id="contact-form" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefon raqamingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email (ixtiyoriy)">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Xabaringiz" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-icon"><i class="fas fa-mobile-alt"></i></span>
+                        <span class="logo-text">JM<span>Mobile</span></span>
+                    </a>
+                    <p class="footer-desc">O'zbekistondagi eng ishonchli telefon do'koni. Faqat original mahsulotlar, rasmiy kafolat.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Kategoriyalar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products" onclick="filterByCategory('all')">Smartfonlar</a></li>
+                        <li><a href="#products" onclick="filterByCategory('accessories')">Aksessuarlar</a></li>
+                        <li><a href="#products" onclick="filterByCategory('watch')">Smart soatlar</a></li>
+                        <li><a href="#products" onclick="filterByCategory('audio')">Naushniklar</a></li>
+                        <li><a href="#products" onclick="filterByCategory('charger')">Quvvatlagichlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Yordam</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showDelivery()">Yetkazib berish</a></li>
+                        <li><a href="#" onclick="showPayment()">To'lov usullari</a></li>
+                        <li><a href="#" onclick="showReturn()">Qaytarish siyosati</a></li>
+                        <li><a href="#" onclick="showWarranty()">Kafolat shartlari</a></li>
+                        <li><a href="#" onclick="showFAQ()">Tez-tez so'raladigan savollar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Tez havolalar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#categories">Kategoriyalar</a></li>
+                        <li><a href="#products">Telefonlar</a></li>
+                        <li><a href="#offers">Chegirmalar</a></li>
+                        <li><a href="#contact">Aloqa</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 JM Mobile. Barcha huquqlar himoyalangan.</p>
+                <div class="payment-methods">
+                    <i class="fas fa-credit-card"></i>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <span>Payme</span>
+                    <span>Click</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Bot - Dumaloq shaklda -->
+    <div class="chat-bot-circle" id="chat-bot-circle" onclick="openChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-bot minimized" id="chat-bot">
+        <div class="chat-header" onclick="toggleChat()">
+            <div class="chat-title">
+                <i class="fas fa-robot"></i>
+                <span>JM Assistant</span>
+            </div>
+            <button class="chat-toggle" id="chat-toggle">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        Assalomu alaykum! 👋 Men JM Mobile yordamchisiman. Sizga qanday yordam berishim mumkin?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-suggestions" id="chat-suggestions">
+                <button class="suggestion-btn" onclick="sendSuggestion('Narxlar qanday?')">Narxlar qanday?</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('Yetkazib berish bormi?')">Yetkazib berish bormi?</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('Kafolat bormi?')">Kafolat bormi?</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('Telefon tanlashda yordam')">Telefon tanlashda yordam</button>
+            </div>
+            <div class="chat-input-wrapper">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Xabar yozing..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="info-modal" id="info-modal">
+        <div class="info-content">
+            <button class="info-close" onclick="closeInfoModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="info-body" id="info-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Mahsulot savatga qo'shildi!</span>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQuickView()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
